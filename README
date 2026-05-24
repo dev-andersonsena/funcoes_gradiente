@@ -1,0 +1,49 @@
+Activation Functions and Vanishing Gradients¶
+
+
+
+we will explore two different types of activations functions and see their corresponding derivatives or the gradients.
+
+Objective for this notebook
+Define sigmoid activation function and its derivative
+Define ReLu activation function and its derivative
+Calculate the Sigmoid and ReLU activations and their derivatives for a range of input values
+Plot the output values
+Recap
+From the videos, we have learnt that different activation functions have different type of characteristic output curves. And, the corresponding gradient values or their derivatives are also different. In certain cases, with higher input values, the derivative starts to reach to zero, vausing vanishing gradient problem. In this lab, we compare "Sigmoid" and "ReLU" activation functions and explore their derivatives for vanishing gradients.
+
+Sigmoid Activation Function
+
+The sigmoid function transforms input values into a range between 0 and 1
+
+Produces an "S-shaped" curve, making it suitable for probabilistic outputs or binary classification tasks.
+
+Continuous, differentiable, and monotonically increasing across its domain (-∞, +∞).
+
+Its derivative is simple to compute: σ′(z)=σ(z)⋅(1−σ(z)). This is essential for backpropagation.
+
+Useful for output layers where probabilities are required (e.g., logistic regression).
+
+Enables non-linear decision boundaries, allowing neural networks to learn complex relationships.
+
+Limitations
+
+Suffers from the vanishing gradient problem: For large positive or negative inputs, the gradient approaches zero, slowing down learning in deep networks.
+Computationally expensive due to the exponential operation involved.
+ReLU (Rectified Linear Unit) Activation Function
+
+ReLU outputs the maximum of zero and the input value using f(x)=max⁡(0,x)f(x)=max(0,x).
+
+Non-linear but simpler than sigmoid; it outputs zero for negative inputs and the input value for positive inputs.
+
+The derivative is straightforward: f′(x)=1f′(x)=1 for x>0x>0, and f′(x)=0f′(x)=0 for x≤0x≤0.
+
+Mitigates the vanishing gradient problem by maintaining a constant gradient (1) for positive inputs, enabling faster convergence in deep networks.
+
+Computationally efficient due to its simplicity.
+
+Limitations
+
+Can lead to "dead neurons," where neurons output zero consistently due to negative inputs. This can be mitigated using variants like Leaky ReLU.
+Installing Required Libraries
+The following required libraries are not pre-installed in the Skills Network Labs environment. You will need to run the following cell to install them:
